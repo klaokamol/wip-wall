@@ -8,7 +8,7 @@ import type { Orders } from './board'
 import { boardOf, fetchBoard, gateOf, messageOf, saveHost, saveRoot, saveTerminal, settingsOf, setupOf } from './gitlab'
 import { cardStatus, claimCard, focusRunning, isCardWindow, openCardSession, pruneCardSessions, releaseBranchCard } from './sessions'
 import type { Place } from './sessions'
-import { THEMES } from './themes'
+import { APP_THEME, THEMES } from './themes'
 import { MARQUEE_STEP_MS, cardRow, cardView, colorOf as colorIn, foldRule, mentionRow, mentionView, picker, rowsOf, rule, setupView } from './view'
 import type { Look } from './view'
 
@@ -688,7 +688,8 @@ export const register: Register = on => {
     const themeNames = Object.keys(THEMES)
     const pickedTheme = carried?.theme ?? (await read($, themeName))
     const themeKey = themeNames.includes(pickedTheme) ? pickedTheme : themeNames[0]
-    const theme = THEMES[themeKey as keyof typeof THEMES]
+    const inTerminal = e.surface === 'terminal'
+    const theme = inTerminal ? THEMES[themeKey as keyof typeof THEMES] : APP_THEME
     const { muted: MUTED, faint: FAINT, text: TEXT, bad: BAD } = theme
     const colorOf = (status: string): string => colorIn(theme, status)
     const mentionsOn = carried?.mentions ?? (await read($, mentionsOpen))
@@ -808,7 +809,7 @@ export const register: Register = on => {
       <Box flexDirection="column" minHeight={e.props.placement === 'dock' ? e.props.scroll?.bodyRows : undefined}>
         <Box flexDirection="column" flexGrow={1}>
         <Box justifyContent="space-between" marginBottom={1}>
-          <Box width={9} />
+          <Box width={inTerminal ? 9 : 6} />
           <Text bold color={TEXT}><Text color={colorOf('doing')}>WIP</Text>-WALL</Text>
           <Box>
             <Button key="legend:toggle" plain onPress={() => toggleLegend($)}>
@@ -817,15 +818,17 @@ export const register: Register = on => {
             <Button key="compact:toggle" plain onPress={() => toggleCompact($)}>
               <Text color={compactOn ? TEXT : MUTED}>[c]</Text>
             </Button>
-            <Button key="theme" plain onPress={() => cycleTheme($)}>
-              <Text color={MUTED}>[t]</Text>
-            </Button>
+            {inTerminal && (
+              <Button key="theme" plain onPress={() => cycleTheme($)}>
+                <Text color={MUTED}>[t]</Text>
+              </Button>
+            )}
           </Box>
         </Box>
         {legendOn && (
           <Box flexDirection="column" alignItems="center" marginBottom={1}>
             <Text color={FAINT} wrap="truncate-end">● here  ◉ open  ◎ resumable  ○ none  ↓ branch  @ mentioned  ✕ hide</Text>
-            <Text color={FAINT} wrap="truncate-end">{`title: claude  status: web  c: compact  t: ${themeKey}  time: refresh`}</Text>
+            <Text color={FAINT} wrap="truncate-end">{`title: claude  status: web  c: compact  ${inTerminal ? `t: ${themeKey}  ` : ''}time: refresh`}</Text>
           </Box>
         )}
         {setupNow.checks.length > 0 &&

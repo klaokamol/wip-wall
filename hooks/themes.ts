@@ -9,6 +9,34 @@ export type Theme = {
   bad: string
 }
 
+export const APP_THEME: Theme = {
+  colors: {
+    backlog: 'inactive',
+    'to do': 'warning',
+    doing: 'suggestion',
+    'ready to merge': 'planMode',
+    'deployed to dev': 'autoAccept',
+    test: 'permission',
+    testing: 'ide',
+    'dev testing pass': 'planMode',
+    'testing passed': 'success',
+    'deployed to staging': 'bashBorder',
+    'deployed to uat': 'claude',
+    'ready for staging': 'merged',
+    'ready to release': 'claude',
+    monitoring: 'remember',
+    done: 'success',
+    review: 'error',
+  },
+  muted: 'inactive',
+  faint: 'inactive',
+  text: 'text',
+  ink: 'inverseText',
+  good: 'success',
+  warn: 'warning',
+  bad: 'error',
+}
+
 export const THEMES = {
   catppuccin: {
     colors: {

@@ -38,7 +38,7 @@ Every card is an issue coloured by its `Status::` label, with its merge request,
 | **Branches** | `↓` marks an issue that already has a local branch named after it. |
 | **Filters** | Project, repo, status, last update, and a `Sort` row: `default` order (by status) or `latest` first. |
 | **Dismiss** | `✕` hides a card until it next changes. |
-| **Themes** | Six themes on `[t]`, each checked for readable contrast. |
+| **Themes** | Seven themes on `[t]` in the terminal, each checked for readable contrast. The desktop app uses its own colours, light or dark. |
 
 ## Setup
 
@@ -110,7 +110,7 @@ A Claude you started by hand on a branch named after an issue claims that card, 
 | --- | --- |
 | `[i]` | Show or hide the marker legend |
 | `[c]` | One line per card instead of boxes |
-| `[t]` | Cycle themes: `catppuccin`, `neon`, `tokyo-night`, `rose-pine`, `gruvbox`, `cyberpunk` |
+| `[t]` | Cycle themes: `catppuccin`, `neon`, `tokyo-night`, `rose-pine`, `gruvbox`, `cyberpunk`, `latte` (terminal only) |
 | age (`[1m ago]`) | When the board was fetched; press it to refresh |
 
 Working, Mentions, Requests and every project section fold with their `[hide]` / `[show]`. Only one session shows the pane at a time: a second Claude started by hand in a split stays bare, and `/wip-wall` there opens a pane anyway.
