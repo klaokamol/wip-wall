@@ -1,5 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 import type { Mounted } from 'claude-code/testing'
+import { APP_THEME, THEMES } from './themes'
 
 declare const setTimeout: (run: (value?: unknown) => void, ms: number) => unknown
 
@@ -556,6 +557,20 @@ test('pressing the header cycles the theme and recolours the pane', async ($, on
 
   await $.ui.press({ plugin: 'wip-wall', key: 'theme' })
   expect(await headerColor()).toBe('#cdd6f4')
+  await ui.unmount()
+})
+
+test('outside the terminal the pane draws only app theme keys and has no theme button', async ($, on) => {
+  const terminal = await boot($, on)
+  expect(await terminal.find({ key: 'theme' })).toBeDefined()
+  await terminal.unmount()
+
+  const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
+  expect(await ui.find({ key: 'theme' })).toBeUndefined()
+  expect((await ui.find({ type: 'Text', text: /^Doing$/ }))?.props.color).toBe('suggestion')
+  const drawn = [...(await ui.findAll({ type: 'Text' })), ...(await ui.findAll({ type: 'Box' })), ...(await ui.findAll({ type: 'Client' }))]
+  expect(JSON.stringify(drawn.map(node => node.props))).not.toMatch(/"#[0-9a-f]{6}"/)
+  expect(Object.keys(APP_THEME.colors).sort()).toEqual(Object.keys(THEMES.catppuccin.colors).sort())
   await ui.unmount()
 })
 
